@@ -52,6 +52,7 @@
         "tailwindcss": "^4.3.0",
         "tailwindcss-animate": "^1.0.7",
         "tencent-stock-api": "^1.0.3",
+        "ttml-lyrics": "^0.1.6",
       },
       "devDependencies": {
         "@storybook/addon-docs": "^10.6.9",
@@ -1774,6 +1775,8 @@
     "tsconfig-paths-webpack-plugin": ["tsconfig-paths-webpack-plugin@4.2.0", "http://mirrors.cloud.tencent.com/npm/tsconfig-paths-webpack-plugin/-/tsconfig-paths-webpack-plugin-4.2.0.tgz", { "dependencies": { "chalk": "^4.1.0", "enhanced-resolve": "^5.7.0", "tapable": "^2.2.1", "tsconfig-paths": "^4.1.2" } }, "sha512-zbem3rfRS8BgeNK50Zz5SIQgXzLafiHjOwUAvk/38/o1jHn/V5QAgVUcz884or7WYcPaH3N2CIfUc2u0ul7UcA=="],
 
     "tslib": ["tslib@2.8.1", "http://mirrors.cloud.tencent.com/npm/tslib/-/tslib-2.8.1.tgz", {}, "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w=="],
+
+    "ttml-lyrics": ["ttml-lyrics@0.1.6", "", {}, "sha512-7zbRr7/zy9NlguP3uMg1N8ItNCd700iMxHwsUsZzO2YiITAQ4Nuwqed5kTxibkmt3f8QJV0MuYPTF2zBeVLuVg=="],
 
     "tty-browserify": ["tty-browserify@0.0.1", "http://mirrors.cloud.tencent.com/npm/tty-browserify/-/tty-browserify-0.0.1.tgz", {}, "sha512-C3TaO7K81YvjCgQH9Q1S3R3P3BtN3RIM8n+OvX4il1K1zgE8ZhI0op7kClgkxtutIE8hQrcrHBXvIheqKUUCxw=="],
 
