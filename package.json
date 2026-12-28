@@ -56,7 +56,8 @@
     "tailwind-merge": "^3.3.1",
     "tailwindcss": "^4.3.0",
     "tailwindcss-animate": "^1.0.7",
-    "tencent-stock-api": "^1.0.3"
+    "tencent-stock-api": "^1.0.3",
+    "ttml-lyrics": "^0.1.6"
   },
   "scripts": {
     "dev": "next dev",
