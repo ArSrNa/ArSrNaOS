@@ -233,7 +233,7 @@ const meta = {
         layout: 'padded',
         docs: {
             description: {
-                component: 'Apple Music 风格的 TTML 逐词高亮歌词渲染器，零运行时依赖的 Web Component，兼容 Apple Music 导出的 TTML 文件。支持逐词遮罩、翻译 / 罗马音、双人合唱分栏、和声、脏话打码与间奏呼吸圆点，可绑定 `<audio>` 自动同步或通过 `setCurrentTime()` 手动驱动。源码：[cnb.cool/arsrna/os/ttml-lyrics](https://cnb.cool/arsrna/os/ttml-lyrics)。',
+                component: '> **实验性说明**：本项目为实验项目，为测试模型审美能力基准的项目，可能出现较多意料之外的bug\n\nApple Music 风格的 TTML 逐词高亮歌词渲染器，零运行时依赖的 Web Component，兼容 Apple Music 导出的 TTML 文件。支持逐词遮罩、翻译 / 罗马音、双人合唱分栏、和声、脏话打码与间奏呼吸圆点，可绑定 `<audio>` 自动同步或通过 `setCurrentTime()` 手动驱动。源码：[cnb.cool/arsrna/os/ttml-lyrics](https://cnb.cool/arsrna/os/ttml-lyrics)。',
             },
         },
     },
