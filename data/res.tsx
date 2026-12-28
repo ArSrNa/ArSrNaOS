@@ -92,7 +92,7 @@ const av: CardInfo[] = [{
         framework: 'Next.js'
     },
     link: {
-        cnb: "arsrna/lyric-db",
+        cnb: "arsrna/lyrics-db",
         preview: 'https://lyric.arsrna.cn',
     },
 }, {
