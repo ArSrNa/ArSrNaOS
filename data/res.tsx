@@ -84,17 +84,30 @@ const av: CardInfo[] = [{
         sourceLink: "https://www.npmjs.com/package/openvod-jssdk"
     },
 }, {
-    img: '/covers/av/rife-video-interpolation.webp',
-    title: 'RIFE视频超帧NPC',
-    description: 'CNB上的视频补帧，可直接在NPC运行，无需打开环境',
+    img: '/covers/av/lyric.webp',
+    title: 'Lyric DB',
+    description: 'ttml歌词库，提供歌词搜索API与CNB提交',
     info: {
-        lang: 'Python',
-        framework: 'NCNN'
+        lang: 'Typescript',
+        framework: 'Next.js'
     },
     link: {
-        git: 'https://cnb.cool/xilonen/RIFE',
-        cnb: "xilonen/RIFE",
-        preview: 'https://cnb.cool/xilonen/RIFE/-/issues/1',
+        cnb: "arsrna/lyric-db",
+        preview: 'https://lyric.arsrna.cn',
+    },
+}, {
+    img: '/covers/av/ttml-lyrics.webp',
+    title: 'TTML 歌词播放器（实验）',
+    description: 'Apple Music风格的TTML逐词高亮歌词渲染器，零运行时依赖的Web Component',
+    info: {
+        lang: 'Typescript',
+        framework: 'Vite'
+    },
+    link: {
+        // git: 'https://github.com/ArSrNa/react-timeline',
+        cnb: "arsrna/os/ttml-lyrics",
+        sourceLink: 'https://www.npmjs.com/package/ttml-lyrics',
+        demo: '/docs/ttml-lyrics',
     },
 }, {
     img: '/covers/av/react-av-timeline.webp',
@@ -110,6 +123,19 @@ const av: CardInfo[] = [{
         sourceLink: 'https://www.npmjs.com/package/react-av-timeline',
         demo: '/docs/react-av-timeline',
     }
+}, {
+    img: '/covers/av/rife-video-interpolation.webp',
+    title: 'RIFE视频超帧NPC',
+    description: 'CNB上的视频补帧，可直接在NPC运行，无需打开环境',
+    info: {
+        lang: 'Python',
+        framework: 'NCNN'
+    },
+    link: {
+        git: 'https://cnb.cool/xilonen/RIFE',
+        cnb: "xilonen/RIFE",
+        preview: 'https://cnb.cool/xilonen/RIFE/-/issues/1',
+    },
 }, {
     img: '/covers/av/ltc-generator.webp',
     title: 'LTC信号发生器',
@@ -173,6 +199,18 @@ const websites: CardInfo[] = [{
     link: {
         cnb: "arsrna/yearly-music/2025",
         preview: 'https://music-2025.arsrna.cn'
+    }
+}, {
+    img: '/covers/website/music-2026.webp',
+    title: 'ArSrNa 2026年度歌单',
+    info: {
+        lang: 'TypeScript',
+        framework: 'React Vite'
+    },
+    description: `带ttml演出效果。回不去的，何止是时间。SGF,INOT: Something gone forever, it's not only time`,
+    link: {
+        cnb: "arsrna/yearly-music/2026",
+        preview: 'https://music-2026.arsrna.cn'
     }
 },]
 
