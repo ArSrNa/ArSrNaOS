@@ -16,6 +16,12 @@ import { CardInfo, res } from '@/data/res';
 import Link from 'next/link';
 import { uuid } from '@/src/plug';
 import { ImageZoom } from '@/src/components/ui/shadcn-io/image-zoom';
+import { Badge } from '@/components/ui/badge';
+
+function hasCnbLink({ link, actions }: Pick<CardInfo, 'link' | 'actions'>) {
+    if (link?.cnb) return true;
+    return Boolean(actions?.some(action => action.link.startsWith('https://cnb.cool/')));
+}
 
 export default function Home() {
     const itemClass = 'grid lg:grid-cols-3 sm:grid-cols-2 xs:grid-cols-1 gap-5';
@@ -67,7 +73,12 @@ export default function Home() {
                     }) => (
                         <Card key={title}>
                             <CardHeader>
-                                <CardTitle>{title}</CardTitle>
+                                <div className='flex items-center gap-2 flex-wrap'>
+                                    <CardTitle>{title}</CardTitle>
+                                    {!hasCnbLink({ link, actions }) && (
+                                        <Badge variant='outline' className='text-muted-foreground font-normal'>未开源</Badge>
+                                    )}
+                                </div>
                                 <CardDescription className='h-5'>{description}</CardDescription>
                             </CardHeader>
                             <Separator />
