@@ -73,7 +73,7 @@ function DefaultPlayer() {
                 currentTime={currentTime * 1000}
                 alignPosition={0.5}
                 fontSize='clamp(24px, 3.2vw, 40px)'
-                lineHeight='1.5'
+                lineHeight='1.5em'
                 lineGap='8px'
                 timeOffset={300}
                 className='w-full min-h-[30vh] h-full my-2'
@@ -165,7 +165,7 @@ function Star() {
             currentTime={currentTime * 1000}
             alignPosition={0.25}
             fontSize='clamp(28px, 4vw, 56px)'
-            lineHeight='1.5'
+            lineHeight='1.5em'
             lineGap='10px'
             timeOffset={300}
             className='w-full h-[90vh] my-2 select-none'
