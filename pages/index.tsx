@@ -1,6 +1,6 @@
-
 import { CNBIcon } from '@/src/components';
-import { ClockIcon, Code2Icon, CurlyBracesIcon, FrameIcon, Github, Link2Icon, PackageIcon, XIcon } from 'lucide-react';
+import { BookIcon, ClockIcon, Code2Icon, CurlyBracesIcon, DownloadIcon, FrameIcon, Github, Link2Icon, LinkIcon, PackageIcon } from 'lucide-react';
+
 import {
     Card,
     CardContent,
@@ -12,43 +12,47 @@ import {
 import style from './index.module.scss';
 import { Pill, PillStatus } from '@/src/components/ui/shadcn-io/pill';
 import { Separator } from '@/components/ui/separator';
-import { CardInfo, res } from '@/data/res';
+import { cardLinks, categories, hasCnbLink, type CardInfo, type LinkType, type ActionIcon } from '@/data/resources';
 import Link from 'next/link';
-import { uuid } from '@/src/plug';
 import { ImageZoom } from '@/src/components/ui/shadcn-io/image-zoom';
+import { Badge } from '@/components/ui/badge';
+import type { ReactNode } from 'react';
+
+const itemClass = 'grid lg:grid-cols-3 sm:grid-cols-2 xs:grid-cols-1 gap-5';
+const cardBtnClass = 'flex flex-row gap-2 rounded-md px-2 py-1 border border-border hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 transition-all cursor-pointer items-center text-sm';
+
+const linkIconEnum: Record<LinkType, ReactNode> = {
+    git: <Github size={18} />,
+    cnb: <CNBIcon />,
+    sourceLink: <PackageIcon size={18} />,
+    demo: <CurlyBracesIcon size={18} />,
+    preview: <Link2Icon size={18} />,
+};
+
+const linkNameEnum: Record<LinkType, string> = {
+    git: 'Github',
+    cnb: 'CNB',
+    sourceLink: 'NPM',
+    demo: 'Demo',
+    preview: '演示',
+};
+
+const actionIconEnum: Record<ActionIcon, ReactNode> = {
+    cnb: <CNBIcon />,
+    download: <DownloadIcon size={18} />,
+    book: <BookIcon size={18} />,
+    link: <LinkIcon size={18} />,
+};
+
+function FooterAction({ link }: { link: NonNullable<CardInfo['link']> }) {
+    return cardLinks({ link }).map(({ type, url }) => (
+        <Link className={cardBtnClass} href={url} key={type} target='_blank'>
+            {linkIconEnum[type]} {linkNameEnum[type]}
+        </Link>
+    ));
+}
 
 export default function Home() {
-    const itemClass = 'grid lg:grid-cols-3 sm:grid-cols-2 xs:grid-cols-1 gap-5';
-    const cardBtnClass = 'flex flex-row gap-2 rounded-md px-2 py-1 border border-border hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 transition-all cursor-pointer items-center text-sm';
-    function FooterAction({ link }: { link: CardInfo['link'] }) {
-        const iconEnum = {
-            git: <Github size={18} />,
-            cnb: <CNBIcon />,
-            sourceLink: <PackageIcon size={18} />,
-            demo: <CurlyBracesIcon size={18} />,
-            preview: <Link2Icon size={18} />,
-        }
-        const nameEnum = {
-            git: 'Github',
-            cnb: 'CNB',
-            sourceLink: 'NPM',
-            demo: 'Demo',
-            preview: '演示',
-        }
-
-        const linkEnmum = (type: keyof typeof link) => {
-            if (type === 'demo') return 'https://os-demo.arsrna.cn?path=' + link[type];
-            if (type === 'cnb') return 'https://cnb.cool/' + link[type];
-            return link[type]
-        }
-
-        return Object.keys(link).map((key: keyof typeof link) => (
-            <Link className={cardBtnClass} href={linkEnmum(key)} key={uuid()} target='_blank'>
-                {iconEnum[key]} {nameEnum[key]}
-            </Link>
-        ))
-    }
-
     return (
         <div className='space-y-10'>
             <div>
@@ -59,15 +63,20 @@ export default function Home() {
                 <img src='/images/index.webp' className='hdpic' />
             </div>
 
-            {Object.keys(res).map(key => (<section key={key} className='space-y-5'>
-                <h1 className='font-bold text-2xl'>{key}</h1>
+            {categories.map(({ id, name, items }) => (<section key={id} className='space-y-5'>
+                <h1 className='font-bold text-2xl'>{name}</h1>
                 <div className={itemClass}>
-                    {res[key].map(({
-                        title, img, description, link, info, actions, date
+                    {items.map(({
+                        id: cardId, title, img, description, link, lang, framework, actions, date
                     }) => (
-                        <Card key={title}>
+                        <Card key={cardId}>
                             <CardHeader>
-                                <CardTitle>{title}</CardTitle>
+                                <div className='flex items-center gap-2 flex-wrap'>
+                                    <CardTitle>{title}</CardTitle>
+                                    {!hasCnbLink({ link, actions }) && (
+                                        <Badge variant='outline' className='text-muted-foreground font-normal'>未开源</Badge>
+                                    )}
+                                </div>
                                 <CardDescription className='h-5'>{description}</CardDescription>
                             </CardHeader>
                             <Separator />
@@ -80,18 +89,18 @@ export default function Home() {
                                 </ImageZoom>
                                 <Separator className='my-2' />
                                 <div className='flex flex-wrap gap-1'>
-                                    {info?.lang && <Pill>
+                                    {lang && <Pill>
                                         <PillStatus>
                                             <Code2Icon className="text-emerald-500" size={12} />
-                                            {info.lang}
+                                            {lang}
                                         </PillStatus>
                                         语言
                                     </Pill>}
 
-                                    {info?.framework && <Pill>
+                                    {framework && <Pill>
                                         <PillStatus>
                                             <FrameIcon className="text-purple-500" size={12} />
-                                            {info.framework}
+                                            {framework}
                                         </PillStatus>
                                         构建
                                     </Pill>}
@@ -115,7 +124,7 @@ export default function Home() {
                                 <div className='flex flex-row gap-2 flex-wrap'>
                                     {link && <FooterAction link={link} />}
                                     {actions && actions.map(m => <Link className={cardBtnClass} href={m.link} key={m.link} target='_blank'>
-                                        {m.icon} {m.title}
+                                        {actionIconEnum[m.icon]} {m.title}
                                     </Link>)}
                                 </div>
                             </CardFooter>
