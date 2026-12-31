@@ -7,7 +7,7 @@
     "email": "root@arsrna.cn",
     "url": "https://www.arsrna.cn"
   },
-  "version": "1.4.3",
+  "version": "1.4.4",
   "private": true,
   "dependencies": {
     "@gsap/react": "^2.1.2",
