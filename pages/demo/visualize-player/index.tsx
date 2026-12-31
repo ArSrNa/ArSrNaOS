@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import style from './index.module.scss';
 import 'react-av-timeline/dist/index.css';
 import Timeline from 'react-av-timeline';
@@ -7,20 +7,11 @@ import defaultLyric from '@/data/visualize-player/default-music';
 import { defaultInfo, starInfo } from '@/data/visualize-player/assets';
 import { Separator } from '@/components/ui/separator';
 import dynamic from 'next/dynamic';
-const LyricPlayer = dynamic(
-    () => import('@applemusic-like-lyrics/react').then((mod) => {
-        return mod.LyricPlayer
-    }),
+
+const TTMLLyricsPlayer = dynamic(
+    () => import('@/components/ttml-lyrics-player'),
     { ssr: false }
 );
-import {
-    parseTTML,
-} from "@applemusic-like-lyrics/lyric";
-import '@applemusic-like-lyrics/core/style.css';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { LyricPlayerRef } from '@applemusic-like-lyrics/react';
-gsap.registerPlugin(useGSAP);
 
 
 export default function VPDemo() {
@@ -46,25 +37,11 @@ export default function VPDemo() {
 }
 
 function DefaultPlayer() {
-    const { characterOrder, characters, lyrics } = defaultLyric;
-    const [lyricLines, setLyricLines] = useState([]);
+    const { characterOrder, characters } = defaultLyric;
     const [current, setCurrent] = useState<number[]>([]);
     const [currentTime, setCurrentTime] = useState(0);
     const { cover: coverImg, music } = defaultInfo;
     const audio = useRef<HTMLAudioElement>(null);
-    const playerRef = useRef(null);
-
-    useEffect(() => {
-        setTimeout(() => {
-            playerRef.current?.lyricPlayer?.calcLayout(true);
-        }, 1500);
-    }, []);
-
-    useEffect(() => {
-        fetch('/demo_res/visualize-player/提瓦特民谣.xml').then(msg => msg.text()).then(msg => {
-            setLyricLines(parseTTML(msg).lines);
-        })
-    }, []);
 
     function updateCharacter(currentTime: number) {
         const currentCharacters = characterOrder.filter(m => m.time <= currentTime).at(-1);
@@ -91,16 +68,15 @@ function DefaultPlayer() {
 
     return (<>
         <div className='grid lg:grid-cols-[520px_1fr] xs:grid-cols-[1fr] items-center justify-center'>
-            <LyricPlayer
-                style={{
-                    filter: "invert(100%)"
-                }}
-                size={80}
-                ref={playerRef}
-                alignAnchor="center"
-                className='w-full min-h-[30vh] h-full my-2'
-                lyricLines={lyricLines}
+            <TTMLLyricsPlayer
+                src={encodeURI('/demo_res/visualize-player/提瓦特民谣.xml')}
                 currentTime={currentTime * 1000}
+                alignPosition={0.5}
+                fontSize='clamp(24px, 3.2vw, 40px)'
+                lineHeight='1.5'
+                lineGap='8px'
+                timeOffset={300}
+                className='w-full min-h-[30vh] h-full my-2'
             />
             <div className='flex flex-col gap-2 justify-center items-center'>
                 <div>
@@ -159,17 +135,8 @@ function DefaultPlayer() {
 
 function Star() {
     const { cover: coverImg, music } = starInfo;
-    const [lyricLines, setLyricLines] = useState([]);
-    const playerRef = useRef<LyricPlayerRef>(null);
     const [currentTime, setCurrentTime] = useState(0);
     const audio = useRef<HTMLAudioElement>(null);
-
-
-    useEffect(() => {
-        fetch('/demo_res/visualize-player/提瓦特民谣_星空版.xml').then(msg => msg.text()).then(msg => {
-            setLyricLines(parseTTML(msg).lines);
-        })
-    }, [])
 
 
     function onTimeUpdate() {
@@ -193,16 +160,15 @@ function Star() {
                 <small className='text-muted-foreground'>游戏《原神》五周年同人曲</small>
             </div>
         </div>
-        <LyricPlayer
-            style={{
-                filter: "invert(100%)"
-            }}
-            size={80}
-            ref={playerRef}
-            alignAnchor="top"
-            className='w-full h-[90vh] my-2 select-none'
-            lyricLines={lyricLines}
+        <TTMLLyricsPlayer
+            src={encodeURI('/demo_res/visualize-player/提瓦特民谣_星空版.xml')}
             currentTime={currentTime * 1000}
+            alignPosition={0.25}
+            fontSize='clamp(28px, 4vw, 56px)'
+            lineHeight='1.5'
+            lineGap='10px'
+            timeOffset={300}
+            className='w-full h-[90vh] my-2 select-none'
         />
         <div className={style['star-character']}>
         </div>
