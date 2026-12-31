@@ -31,7 +31,7 @@ AI 的每一次变更都必须走这条路径：
 
 ## 三、本仓库技术基线
 
-- Next.js（`pages/` 目录路由）+ TypeScript + Tailwind，组件在 `components/` 与 `src/`，Storybook 在 `src/stories/`，资源数据集中在 `data/res.tsx`。
+- Next.js（`pages/` 目录路由）+ TypeScript + Tailwind，组件在 `components/` 与 `src/`，Storybook 在 `src/stories/`，资源数据集中在 `data/resources/`。
 - 包管理器是 **bun**（有 `bun.lock`）。装依赖用 `bun i`，不要混用 pnpm/npm。
 - CI 在 `.cnb.yml`：push 时同步到 GitHub；`master` push 时构建并部署 Next.js 与 Storybook 到 EdgeOne Pages。
 - 封面图放 `public/covers/`，统一 **webp**，别新增 png/jpg。
