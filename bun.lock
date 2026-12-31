@@ -5,10 +5,6 @@
     "": {
       "name": "arsrnaos",
       "dependencies": {
-        "@applemusic-like-lyrics/core": "^0.2.0",
-        "@applemusic-like-lyrics/lyric": "^0.3.0",
-        "@applemusic-like-lyrics/react": "^0.2.0",
-        "@applemusic-like-lyrics/ttml": "^0.1.1",
         "@gsap/react": "^2.1.2",
         "@pixi/app": "^7.4.3",
         "@pixi/core": "^7.4.3",
@@ -75,14 +71,6 @@
     "@adobe/css-tools": ["@adobe/css-tools@4.4.4", "http://mirrors.cloud.tencent.com/npm/@adobe/css-tools/-/css-tools-4.4.4.tgz", {}, "sha512-Elp+iwUx5rN5+Y8xLt5/GRoG20WGoDCQ/1Fb+1LiGtvwbDavuSk0jhD/eZdckHAuzcDzccnkv+rEjyWfRx18gg=="],
 
     "@alloc/quick-lru": ["@alloc/quick-lru@5.2.0", "http://mirrors.cloud.tencent.com/npm/@alloc/quick-lru/-/quick-lru-5.2.0.tgz", {}, "sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw=="],
-
-    "@applemusic-like-lyrics/core": ["@applemusic-like-lyrics/core@0.2.0", "http://mirrors.cloud.tencent.com/npm/@applemusic-like-lyrics/core/-/core-0.2.0.tgz", { "dependencies": { "@ungap/structured-clone": "^1.3.0", "bezier-easing": "^2.1.0", "deep-freeze": "^0.0.1", "gl-matrix": "4.0.0-beta.2" }, "peerDependencies": { "@pixi/app": "*", "@pixi/core": "*", "@pixi/display": "*", "@pixi/filter-blur": "*", "@pixi/filter-bulge-pinch": "*", "@pixi/filter-color-matrix": "*", "@pixi/sprite": "*" } }, "sha512-gC3EC8gd6M9ieSk83W/ffTFMjtKknjmSACaKcGcL+/4dmYuPNlaXwRbl5Ggu0cp+LVqH7jQ6zXPYpWJ1cUZ/6g=="],
-
-    "@applemusic-like-lyrics/lyric": ["@applemusic-like-lyrics/lyric@0.3.0", "http://mirrors.cloud.tencent.com/npm/@applemusic-like-lyrics/lyric/-/lyric-0.3.0.tgz", {}, "sha512-ZGyBheZZfqjQmGnEUciNKCARwkqIP39ONZirJE+NOQjQ47TYlZz4tlLBRH/uRfq5qviYyJ1S9Q+pZxlYoyHWVw=="],
-
-    "@applemusic-like-lyrics/react": ["@applemusic-like-lyrics/react@0.2.0", "http://mirrors.cloud.tencent.com/npm/@applemusic-like-lyrics/react/-/react-0.2.0.tgz", { "dependencies": { "@applemusic-like-lyrics/core": "^0.2.0" }, "peerDependencies": { "@pixi/app": "*", "@pixi/core": "*", "@pixi/display": "*", "@pixi/filter-blur": "*", "@pixi/filter-color-matrix": "*", "@pixi/sprite": "*", "react": "*", "react-dom": "*" } }, "sha512-bc4ZqInknUaIoE3aC7He8kQFpn0z+koRt3OKS2iNsYHeV819830EIRTKEc6lbb/yHoXKsFbA5SZWzFXKispoMA=="],
-
-    "@applemusic-like-lyrics/ttml": ["@applemusic-like-lyrics/ttml@0.1.1", "http://mirrors.cloud.tencent.com/npm/@applemusic-like-lyrics/ttml/-/ttml-0.1.1.tgz", {}, "sha512-gt/R8FdKKFjCh2gQFIi2fdjULGqeqWym7ZUeNisV6jBEESCetyo/BLRDNIEkE5UB1eeehQni3SwyvSSkEhWLZQ=="],
 
     "@babel/code-frame": ["@babel/code-frame@7.27.1", "http://mirrors.cloud.tencent.com/npm/@babel/code-frame/-/code-frame-7.27.1.tgz", { "dependencies": { "@babel/helper-validator-identifier": "^7.27.1", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-cjQ7ZlQ0Mv3b47hABuTevyTuYN4i+loJKGeV9flcCgIK37cCXRh+L1bd3iBHlynerhQ7BhCkn2BPbQUL+rGqFg=="],
 
@@ -802,8 +790,6 @@
 
     "@types/semver": ["@types/semver@7.7.1", "http://mirrors.cloud.tencent.com/npm/@types/semver/-/semver-7.7.1.tgz", {}, "sha512-FmgJfu+MOcQ370SD0ev7EI8TlCAfKYU+B4m5T3yXc1CiRN94g/SZPtsCkk506aUDtlMnFZvasDwHHUcZUEaYuA=="],
 
-    "@ungap/structured-clone": ["@ungap/structured-clone@1.3.0", "http://mirrors.cloud.tencent.com/npm/@ungap/structured-clone/-/structured-clone-1.3.0.tgz", {}, "sha512-WmoN8qaIAo7WTYWbAZuG8PYEhn5fkz7dZrqTBZ7dtt//lL2Gwms1IcnQ5yHqjDfX8Ft5j4YzDM23f87zBfDe9g=="],
-
     "@vitest/expect": ["@vitest/expect@3.2.4", "http://mirrors.cloud.tencent.com/npm/@vitest/expect/-/expect-3.2.4.tgz", { "dependencies": { "@types/chai": "^5.2.2", "@vitest/spy": "3.2.4", "@vitest/utils": "3.2.4", "chai": "^5.2.0", "tinyrainbow": "^2.0.0" } }, "sha512-Io0yyORnB6sikFlt8QW5K7slY4OjqNX9jmJQ02QDda8lyM6B5oNgVWoSoKPac8/kgnCUzuHQKrSLtu/uOqqrig=="],
 
     "@vitest/pretty-format": ["@vitest/pretty-format@3.2.4", "http://mirrors.cloud.tencent.com/npm/@vitest/pretty-format/-/pretty-format-3.2.4.tgz", { "dependencies": { "tinyrainbow": "^2.0.0" } }, "sha512-IVNZik8IVRJRTr9fxlitMKeJeXFFFN0JaB9PHPGQ8NKQbGpfjlTx9zO4RefN8gp7eqjNy8nyK3NZmBzOPeIxtA=="],
@@ -905,8 +891,6 @@
     "base64-js": ["base64-js@1.5.1", "http://mirrors.cloud.tencent.com/npm/base64-js/-/base64-js-1.5.1.tgz", {}, "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA=="],
 
     "baseline-browser-mapping": ["baseline-browser-mapping@2.11.15", "", { "bin": { "baseline-browser-mapping": "dist/cli.cjs" } }, "sha512-FwMjJJ7HnyZpWe+oWxegG0fezZyBZUagI5LZEoO3GCbtbKNwRfMH9Ue5d5v01PNePBy1QSfPSDTTeVL0Hb9EzA=="],
-
-    "bezier-easing": ["bezier-easing@2.1.0", "http://mirrors.cloud.tencent.com/npm/bezier-easing/-/bezier-easing-2.1.0.tgz", {}, "sha512-gbIqZ/eslnUFC1tjEvtz0sgx+xTK20wDnYMIA27VA04R7w6xxXQPZDbibjA9DTWZRA2CXtwHykkVzlCaAJAZig=="],
 
     "big.js": ["big.js@5.2.2", "http://mirrors.cloud.tencent.com/npm/big.js/-/big.js-5.2.2.tgz", {}, "sha512-vyL2OymJxmarO8gxMr0mhChsO9QGwhynfuu4+MHTAW6czfq9humCB7rKpUjDd9YUiDPU4mzpyupFSvOClAwbmQ=="],
 
@@ -1041,8 +1025,6 @@
     "dedent": ["dedent@0.7.0", "http://mirrors.cloud.tencent.com/npm/dedent/-/dedent-0.7.0.tgz", {}, "sha512-Q6fKUPqnAHAyhiUgFU7BUzLiv0kd8saH9al7tnu5Q/okj6dnupxyTgFIBjVzJATdfIAm9NAsvXNzjaKa+bxVyA=="],
 
     "deep-eql": ["deep-eql@5.0.2", "http://mirrors.cloud.tencent.com/npm/deep-eql/-/deep-eql-5.0.2.tgz", {}, "sha512-h5k/5U50IJJFpzfL6nO9jaaumfjO/f2NjK/oYB2Djzm4p9L+3T9qWpZqZ2hAbLPuuYq9wrU08WQyBTL5GbPk5Q=="],
-
-    "deep-freeze": ["deep-freeze@0.0.1", "http://mirrors.cloud.tencent.com/npm/deep-freeze/-/deep-freeze-0.0.1.tgz", {}, "sha512-Z+z8HiAvsGwmjqlphnHW5oz6yWlOwu6EQfFTjmeTWlDeda3FS2yv3jhq35TX/ewmsnqB+RX2IdsIOyjJCQN5tg=="],
 
     "deepmerge": ["deepmerge@4.3.1", "http://mirrors.cloud.tencent.com/npm/deepmerge/-/deepmerge-4.3.1.tgz", {}, "sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A=="],
 
@@ -1195,8 +1177,6 @@
     "get-nonce": ["get-nonce@1.0.1", "http://mirrors.cloud.tencent.com/npm/get-nonce/-/get-nonce-1.0.1.tgz", {}, "sha512-FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q=="],
 
     "get-proto": ["get-proto@1.0.1", "http://mirrors.cloud.tencent.com/npm/get-proto/-/get-proto-1.0.1.tgz", { "dependencies": { "dunder-proto": "^1.0.1", "es-object-atoms": "^1.0.0" } }, "sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g=="],
-
-    "gl-matrix": ["gl-matrix@4.0.0-beta.2", "http://mirrors.cloud.tencent.com/npm/gl-matrix/-/gl-matrix-4.0.0-beta.2.tgz", {}, "sha512-OF6IkQpMkF8p2CZF9EtzYZPlPaW3M41KMsgZGlTKmMv/nWaP6GMJi9V5tI+oPn8FG0io85Q5ZtKpCXP4u6YmDA=="],
 
     "glob": ["glob@13.0.6", "http://mirrors.cloud.tencent.com/npm/glob/-/glob-13.0.6.tgz", { "dependencies": { "minimatch": "^10.2.2", "minipass": "^7.1.3", "path-scurry": "^2.0.2" } }, "sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw=="],
 
